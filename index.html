@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SamoBite — Order Now</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+
+<style>
+:root {
+  --primary: #ff7a00;
+  --dark: #121212;
+  --light: #f5f5f5;
+  --white: #ffffff;
+  --border: #eaeaea;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--light);
+  margin: 0;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+}
+
+.hero img {
+  width: 200px;
+}
+
+.hero h1 {
+  font-size: 1.3rem;
+}
+
+.hero p {
+  color: #555;
+}
+
+/* PRODUCTS */
+.product-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.product-card.selected {
+  border: 2px solid var(--primary);
+}
+
+select, input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.total {
+  background: black;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 25px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+}
+
+.success {
+  display: none;
+  background: green;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+  <!-- ✅ LOGO EMBEDDED -->
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..." />
+  <h1>CRISPY. JUICY. UNFORGETTABLE 🔥</h1>
+  <p>One bite, umerudi tena 😋</p>
+</div>
+
+<div class="product-card" onclick="toggle('premade')" id="premade-card">
+  Premade Beef (10pcs) — KES 400
+  <select id="premade-qty">
+    <option value="1">1 Pack</option>
+    <option value="2">2 Packs</option>
+    <option value="3">3 Packs</option>
+  </select>
+</div>
+
+<div class="product-card" onclick="toggle('cooked')" id="cooked-card">
+  Cooked Beef (10pcs) — KES 500
+  <select id="cooked-qty">
+    <option value="1">1 Pack</option>
+    <option value="2">2 Packs</option>
+    <option value="3">3 Packs</option>
+  </select>
+</div>
+
+<input type="text" id="name" placeholder="Your Name"/>
+
+<div class="total">
+  <span>Total</span>
+  <span id="total">KES 0</span>
+</div>
+
+<button onclick="order()">Confirm Order</button>
+
+<div class="success" id="success">
+  Asante sana 🙌 Hii ni yetu!
+</div>
+
+</div>
+
+<script>
+let state = {
+  premade: false,
+  cooked: false
+};
+
+function toggle(type) {
+  state[type] = !state[type];
+  document.getElementById(type + "-card").classList.toggle("selected");
+  calculate();
+}
+
+function calculate() {
+  let total = 0;
+
+  if (state.premade) {
+    let q = parseInt(document.getElementById("premade-qty").value);
+    total += q * 400;
+  }
+
+  if (state.cooked) {
+    let q = parseInt(document.getElementById("cooked-qty").value);
+    total += q * 500;
+  }
+
+  document.getElementById("total").innerText = "KES " + total;
+}
+
+document.querySelectorAll("select").forEach(el => {
+  el.addEventListener("change", calculate);
+});
+
+function order() {
+  let total = 0;
+  let msg = "Hello SamoBite! 🥟%0A";
+
+  let name = document.getElementById("name").value || "Customer";
+  msg += "Name: " + name + "%0A";
+
+  if (state.premade) {
+    let q = parseInt(document.getElementById("premade-qty").value);
+    total += q * 400;
+    msg += "Premade x" + q + "%0A";
+  }
+
+  if (state.cooked) {
+    let q = parseInt(document.getElementById("cooked-qty").value);
+    total += q * 500;
+    msg += "Cooked x" + q + "%0A";
+  }
+
+  if (total === 0) {
+    alert("Select an item first");
+    return;
+  }
+
+  msg += "Total: KES " + total;
+
+  window.open("https://wa.me/254799638842?text=" + msg);
+
+  document.getElementById("success").style.display = "block";
+}
+</script>
+
+</body>
+</html>
